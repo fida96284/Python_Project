@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # Trading Strategy Backtesting Engine
 
@@ -148,3 +149,7 @@ The engine reports:
 - Compare different moving-average configurations.
 - Add visual equity curve charts.
 - Support streaming market data.
+=======
+# Python_Project
+A Python-based trading strategy backtesting engine using moving average crossover signals.
+>>>>>>> 24a5dd91775f8fbf7bd11f3677e70da2c03e8eb3
