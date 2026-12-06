@@ -19,7 +19,7 @@ def run_backtest(df):
 
     pending_signal = None
 
-    # Process each candle in chronological order
+   
     for i in range(len(df)):
 
         candle = df.iloc[i]
@@ -30,7 +30,7 @@ def run_backtest(df):
         low_price = float(candle["Low"])
         close_price = float(candle["Close"])
 
-        # Execute the previous candle's signal at this candle's open
+       
 
         if pending_signal == "BUY" and position is None:
 
@@ -84,7 +84,7 @@ def run_backtest(df):
 
             position = None
 
-        # Reset the previous signal
+     
         pending_signal = None
 
         # Check stop-loss and take-profit
@@ -109,10 +109,10 @@ def run_backtest(df):
                 exit_price = open_price
                 exit_reason = "TAKE_PROFIT"
 
-            # Check whether both levels were reached
+            
             elif low_price <= stop_price and high_price >= target_price:
 
-                # Conservative assumption: stop-loss first
+                
                 exit_price = stop_price
                 exit_reason = "STOP_LOSS"
 
@@ -126,7 +126,7 @@ def run_backtest(df):
                 exit_price = target_price
                 exit_reason = "TAKE_PROFIT"
 
-            # Close the position if SL or TP is triggered
+           
             if exit_price is not None:
 
                 exit_value = position["quantity"] * exit_price
@@ -157,7 +157,7 @@ def run_backtest(df):
 
                 position = None
 
-        # Record portfolio value at candle close
+       
         equity = cash
 
         if position is not None:
@@ -168,10 +168,10 @@ def run_backtest(df):
             "Equity": equity
         })
 
-        # Current candle's signal is used at the next candle's open
+        
         pending_signal = candle["Signal"]
 
-    # Close any remaining position at the final candle's close
+  
     if position is not None:
 
         final_candle = df.iloc[-1]
@@ -205,7 +205,7 @@ def run_backtest(df):
 
         position = None
 
-        # Update final equity after closing the position
+      
         if equity_curve:
             equity_curve[-1]["Equity"] = cash
 

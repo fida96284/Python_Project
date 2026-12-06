@@ -1,9 +1,7 @@
 
 import pandas as pd
 import pytest
-
 from data_processor import load_market_data
-
 
 def test_data_is_sorted_and_duplicates_are_removed(tmp_path):
 
@@ -20,13 +18,10 @@ def test_data_is_sorted_and_duplicates_are_removed(tmp_path):
 
     result = load_market_data(file_path)
 
-    # Check chronological order
     assert result["Timestamp"].is_monotonic_increasing
 
-    # Check duplicate timestamps are removed
     assert len(result) == 2
 
-    # Check the first duplicate record is retained
     assert result.iloc[0]["Close"] == 100
 
 
@@ -45,7 +40,6 @@ def test_missing_and_invalid_records_are_removed(tmp_path):
 
     result = load_market_data(file_path)
 
-    # Only the valid record should remain
     assert len(result) == 1
     assert result.iloc[0]["Close"] == 102
 

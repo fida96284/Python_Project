@@ -3,14 +3,11 @@ def generate_report(results):
 
     trades = results["trades"]
     equity_curve = results["equity_curve"]
-
     initial_capital = results["initial_capital"]
     final_capital = results["final_capital"]
 
-    # Count completed trades
     total_trades = len(trades)
 
-    # Count profitable and unprofitable trades
     profitable_trades = sum(
         1 for trade in trades if trade["net_pnl"] > 0
     )
@@ -18,14 +15,11 @@ def generate_report(results):
     unprofitable_trades = sum(
         1 for trade in trades if trade["net_pnl"] <= 0
     )
-
-    # Calculate win rate
     win_rate = (
         (profitable_trades / total_trades) * 100
         if total_trades > 0 else 0
     )
 
-    # Calculate gross and net profit/loss
     gross_pnl = sum(
         trade["gross_pnl"] for trade in trades
     )
@@ -34,7 +28,6 @@ def generate_report(results):
         trade["net_pnl"] for trade in trades
     )
 
-    # Calculate maximum drawdown
     peak = initial_capital
     max_drawdown = 0
 
@@ -48,8 +41,6 @@ def generate_report(results):
         if peak > 0:
             drawdown = ((peak - equity) / peak) * 100
             max_drawdown = max(max_drawdown, drawdown)
-
-    # Prepare report
     report = {
         "initial_capital": initial_capital,
         "final_capital": final_capital,
@@ -63,8 +54,6 @@ def generate_report(results):
     }
 
     return report
-
-
 def display_report(report):
 
     print("\n========== BACKTESTING PERFORMANCE REPORT ==========")

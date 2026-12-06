@@ -2,20 +2,12 @@
 import pandas as pd
 from pathlib import Path
 
-# First: prices remain stable
 prices = [100.0] * 20
-
-# Second: prices gradually increase
 prices += [100 + (i * 0.05) for i in range(1, 21)]
-
-# Third: prices gradually decrease
 prices += [101 - (i * 0.05) for i in range(1, 21)]
-
 rows = []
 
 for i, close in enumerate(prices):
-
-    # Opening price is the previous candle's close
     open_price = prices[i - 1] if i > 0 else close
 
     rows.append({
@@ -28,8 +20,6 @@ for i, close in enumerate(prices):
     })
 
 df = pd.DataFrame(rows)
-
-# Save sample data
 output_path = Path("data/sample_market_data.csv")
 df.to_csv(output_path, index=False)
 
